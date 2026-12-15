@@ -98,3 +98,6 @@ body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
   .mfr { gap: 8px; }
   .mfr span { padding: 8px 12px; font-size: 10px !important; }
 }
+
+/* approach panel runs edge to edge so its bottom lines up exactly with the dark section below */
+#mf { padding: 0 !important; }

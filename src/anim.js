@@ -51,10 +51,12 @@ function manifesto(mm) {
   if (!sec) return
   const panel = $('.mfp', sec)
   const split = SplitText.create($('.mft', sec), { type: 'words', wordsClass: 'mw' })
+  /* grows into place from its bottom edge, so it never overlaps the section below */
   gsap.from(panel, {
-    y: 120,
+    scaleX: 0.94,
+    transformOrigin: '50% 100%',
     ease: 'none',
-    scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: true },
+    scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: true },
   })
   mm.add('(min-width: 861px)', () => {
     gsap.timeline({
