@@ -40,9 +40,6 @@
 .mfr { display: flex; gap: 10px; flex-wrap: wrap; }
 .mfr span { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 10px 14px; border: 1px solid rgba(13, 13, 14, .35); border-radius: 999px; }
 
-/* collage: the fly-in moves the photo, so the old clip reveal is switched off */
-.clg:not(.in) .pi { clip-path: inset(0 0 0 0 round 6px); }
-
 /* digital formats: pinned sideways scroll on desktop */
 .fs { position: relative; }
 #formats.pinx .fs { overflow: visible; scroll-snap-type: none; }

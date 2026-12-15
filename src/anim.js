@@ -88,28 +88,23 @@ function portrait() {
   if (FINE) jelly(fig)
 }
 
-/* collage cards fly in from scattered positions */
-function collage(mm) {
-  mm.add('(min-width: 861px)', () => {
-    $$('.pj').forEach((card, i) => {
-      gsap.from($('.pi', card), {
-        y: gsap.utils.random(180, 380),
-        x: gsap.utils.random(-60, 60),
-        rotation: gsap.utils.random(-16, 16),
-        scale: 0.78,
-        opacity: 0,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: '#clg', start: `top ${96 - i * 2}%`, end: 'top 30%', scrub: 1 },
-      })
+/* Artist × Brand: rows rise in, the row crossing the middle of the screen becomes active */
+function work() {
+  const rows = $$('.wr')
+  if (!rows.length) return
+  gsap.from(rows, {
+    y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07,
+    scrollTrigger: { trigger: '#wkl', start: 'top 85%', once: true },
+  })
+  rows.forEach((r, i) => {
+    ScrollTrigger.create({
+      trigger: r, start: 'top 55%', end: 'bottom 55%',
+      onToggle: (self) => { if (self.isActive && window.__setWork) window.__setWork(i) },
     })
   })
-  mm.add('(max-width: 860px)', () => {
-    gsap.set('.pj .pi', { y: 60, opacity: 0 })
-    ScrollTrigger.batch('.pj', {
-      start: 'top 92%',
-      once: true,
-      onEnter: (els) => gsap.to(els.map((e) => $('.pi', e)), { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.08 }),
-    })
+  gsap.fromTo('#wkf', { clipPath: 'inset(10% 8% 10% 8% round 14px)' }, {
+    clipPath: 'inset(0% 0% 0% 0% round 14px)', ease: 'none',
+    scrollTrigger: { trigger: '.wk', start: 'top 90%', end: 'top 35%', scrub: true },
   })
 }
 
@@ -167,7 +162,7 @@ function pointer() {
     el.addEventListener('pointerenter', () => { lab.textContent = text; cur.classList.add('on') })
     el.addEventListener('pointerleave', () => cur.classList.remove('on'))
   })
-  label('.pj, .idx .mr', 'View')
+  label('.wr', 'View')
   label('#cs', 'Drag')
   addEventListener('click', () => cur.classList.remove('on'))
 
@@ -189,7 +184,7 @@ export function initAnim() {
     lineReveals()
     manifesto(mm)
     portrait()
-    collage(mm)
+    work()
     formats(mm)
     footer()
     skew()
