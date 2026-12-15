@@ -126,3 +126,19 @@ body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
   .fm9 .cp span { font-size: 11px; line-height: 1.35; display: block; }
   .fm9 .pl { top: 10px; right: 10px; width: 30px; height: 30px; }
 }
+
+/* ---------- brand wall: spotlight + cursor photo ---------- */
+.lg li { color: #A9A498 !important; transition: color .7s var(--e), transform .7s var(--e) !important; cursor: default; }
+.lg li.on { color: var(--ink) !important; transform: translateY(-3px); }
+.lg li.on small { color: var(--gold); }
+#lgp { position: fixed; left: 0; top: 0; z-index: 80; width: 150px; aspect-ratio: 4 / 5; pointer-events: none; border: 6px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--ink); box-shadow: 0 24px 50px rgba(13, 13, 14, .3); opacity: 0; scale: .6; transition: opacity .35s ease, scale .5s var(--e); }
+#lgp.on { opacity: 1; scale: 1; }
+#lgp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- spacing between Moments and Clients ---------- */
+#room { padding-bottom: clamp(40px, 5vw, 80px) !important; }
+#room + section, #clients { padding-top: clamp(80px, 9vw, 140px) !important; }
+@media (max-width: 860px) {
+  #room { padding-bottom: 32px !important; }
+  #clients { padding-top: 72px !important; padding-bottom: 72px !important; }
+}

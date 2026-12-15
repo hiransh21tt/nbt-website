@@ -47,8 +47,21 @@ addEventListener('keydown',e=>{if(!pm.classList.contains('o'))return;if(e.key===
 const sv=[['Artist management','Bookings, contracts, calendar.','artists'],['Brand partnerships','Artists matched to brands.','bumble_bw'],['Live & private events','Weddings, hotels, corporate.','keys_bw'],['Tour & show management','Travel, tech, on-ground.','crew']];
 $('#svs').innerHTML=sv.map((s,i)=>`<article class="cd" data-r><div class="rv"><img src="img/${s[2]}.webp" alt="" loading="lazy"><span class="pt">0${i+1}</span><div class="ov"><h3>${s[0]}</h3><p>${s[1]}</p></div></div></article>`).join('');
 /* brand wall: names set in type until the logo files arrive */
-const cl=[['The Macallan','s3'],['Tanqueray','s2'],['IHCL','s1'],['Ginger','s4'],['The Bay Club','s2'],['Quorum','s3'],['Kalki','s1'],['Hermès','s2'],['Bumble','s1'],['Red Bull','s3'],['Smartworks','s1'],['Radio Mirchi','s4'],['Mama Mia','s2','Indore'],['Cavore','s3','Bengaluru']];
-$('#lg').innerHTML=cl.map(c=>`<li><span class="${c[1]}">${c[0]}${c[2]?`<small>${c[2]}</small>`:''}</span></li>`).join('');
+const cl=[['The Macallan','s3','','g3'],['Tanqueray','s2','','g7'],['IHCL','s1','','g1'],['Ginger','s4','','g6'],['The Bay Club','s2','','g2'],['Quorum','s3','','g5'],['Kalki','s1','','g8'],['Hermès','s2','','artists'],['Bumble','s1','','bumble_bw'],['Red Bull','s3','','dj_bw'],['Smartworks','s1','','keys_bw'],['Radio Mirchi','s4','','vocal'],['Mama Mia','s2','Indore','crew'],['Cavore','s3','Bengaluru','live2']];
+$('#lg').innerHTML=cl.map((c,k)=>`<li data-k="${k}"><span class="${c[1]}">${c[0]}${c[2]?`<small>${c[2]}</small>`:''}</span></li>`).join('');
+/* brand wall: a slow spotlight moves across the names; on desktop a framed photo follows the cursor */
+{const lis=[...document.querySelectorAll('#lg li')],wall=$('#lg');let spot=0,hov=false,vis=false;
+ const light=k=>lis.forEach((l,j)=>l.classList.toggle('on',j===k));
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(wall);
+ if(!RM)setInterval(()=>{if(vis&&!hov&&!document.hidden){spot=(spot+1)%lis.length;light(spot)}},1400);
+ if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+  const pv=document.createElement('div');pv.id='lgp';pv.setAttribute('aria-hidden','true');pv.innerHTML='<img alt="">';document.body.appendChild(pv);
+  const pim=pv.firstChild;let tx=0,ty=0,x=0,y=0,run=false;
+  const loop=()=>{x+=(tx-x)*.16;y+=(ty-y)*.16;pv.style.transform=`translate(${x}px,${y}px) rotate(${((tx-x)*.05).toFixed(2)}deg)`;if(pv.classList.contains('on')||Math.abs(tx-x)>.5)requestAnimationFrame(loop);else run=false};
+  wall.addEventListener('pointermove',e=>{tx=e.clientX+24;ty=e.clientY-90;if(!run){run=true;requestAnimationFrame(loop)}});
+  lis.forEach((l,k)=>l.addEventListener('pointerenter',e=>{hov=true;light(k);pim.src=`img/${cl[k][3]}.webp`;if(!pv.classList.contains('on')){x=tx=e.clientX+24;y=ty=e.clientY-90}pv.classList.add('on');if(!run){run=true;requestAnimationFrame(loop)}}));
+  wall.addEventListener('pointerleave',()=>{hov=false;pv.classList.remove('on')});
+ }}
 /* moments strip */
 const rmI=[['g4','Soundcheck','4/5',300],['g3','Live','3/4',380],['g6','Backstage','4/5',280],['g1','Lights','1/1',340],['g7','Encore','3/4',300],['g2','The crowd','4/5',420],['g5','Stage','3/4',280],['g8','After hours','4/5',340]];
 $('#rm').innerHTML=rmI.map((r,i)=>`<figure style="--w:${r[3]}px;--a:${r[2]}"><div class="im"><img src="img/${r[0]}.webp" alt="" loading="lazy"></div><figcaption><span>${r[1]}</span><span>${String(i+1).padStart(2,'0')}</span></figcaption></figure>`).join('');
