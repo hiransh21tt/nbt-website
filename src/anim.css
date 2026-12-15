@@ -101,3 +101,28 @@ body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
 
 /* approach panel runs edge to edge so its bottom lines up exactly with the dark section below */
 #mf { padding: 0 !important; }
+
+/* ---------- phones: no sideways rails; services and formats stack as clean cards ---------- */
+@media (max-width: 860px) {
+  #services .hint, #formats .hint, #formats .ar { display: none !important; }
+
+  /* What we bring: compact rows, photo left, text right */
+  .cards { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; margin-inline: 0 !important; padding: 0 !important; overflow: visible !important; }
+  .cd { flex: none !important; margin-top: 0 !important; }
+  .cd .rv { aspect-ratio: auto !important; display: grid !important; grid-template-columns: 92px minmax(0, 1fr) !important; gap: 18px !important; align-items: center !important; padding: 8px !important; border: 0 !important; border-radius: 18px !important; background: var(--ink); }
+  .cd .rv::after { display: none; }
+  .cd img { position: static !important; width: 92px !important; height: 116px !important; border-radius: 12px !important; }
+  .cd .ov { position: static !important; padding: 6px 34px 6px 0; }
+  .cd .pt { top: 12px !important; right: 12px; left: auto !important; padding: 6px 9px !important; }
+  .cd h3 { font-size: 25px !important; }
+  .cd p { margin-top: 6px !important; font-size: 13px !important; }
+
+  /* What we make: two-column grid of framed reels */
+  .fs { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; overflow: visible !important; scroll-snap-type: none !important; padding: 0 var(--g) !important; }
+  .fm9 { flex: none !important; border-width: 5px !important; border-radius: 16px !important; }
+  .fm9:nth-child(even) { margin-top: 40px; }
+  .fm9 .cp { left: 12px; right: 12px; bottom: 12px; }
+  .fm9 .cp b { font-size: 19px !important; }
+  .fm9 .cp span { font-size: 11px; line-height: 1.35; display: block; }
+  .fm9 .pl { top: 10px; right: 10px; width: 30px; height: 30px; }
+}
