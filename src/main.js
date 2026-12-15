@@ -40,9 +40,12 @@ pm.addEventListener('click',e=>{if(e.target===pm)closeP()});
 addEventListener('keydown',e=>{if(!pm.classList.contains('o'))return;if(e.key==='Escape')closeP();if(e.key==='ArrowRight')showP(pmI+1);if(e.key==='ArrowLeft')showP(pmI-1)});
 const sv=[['Artist management','Bookings, contracts, calendar.','artists'],['Brand partnerships','Artists matched to brands.','bumble_bw'],['Live & private events','Weddings, hotels, corporate.','keys_bw'],['Tour & show management','Travel, tech, on-ground.','crew']];
 $('#svs').innerHTML=sv.map((s,i)=>`<article class="cd" data-r><div class="rv"><img src="img/${s[2]}.webp" alt="" loading="lazy"><span class="pt">0${i+1}</span><div class="ov"><h3>${s[0]}</h3><p>${s[1]}</p></div></div></article>`).join('');
-const cl=['The Macallan','Tanqueray','IHCL','Ginger','The Bay Club','Quorum','Kalki','Hermès','Bumble','Red Bull','Smartworks','Radio Mirchi','Mama Mia','Cavore'];
-const pill=(a,o)=>a.concat(a).map((c,i)=>`<span class="${(i+o)%5==0?'d':(i+o)%7==0?'g':''}">${c}</span>`).join('');
-$('#p1').innerHTML=pill(cl.slice(0,7),0);$('#p2').innerHTML=pill(cl.slice(7),2);
+/* brand wall: names set in type until the logo files arrive */
+const cl=[['The Macallan','s3'],['Tanqueray','s2'],['IHCL','s1'],['Ginger','s4'],['The Bay Club','s2'],['Quorum','s3'],['Kalki','s1'],['Hermès','s2'],['Bumble','s1'],['Red Bull','s3'],['Smartworks','s1'],['Radio Mirchi','s4'],['Mama Mia','s2','Indore'],['Cavore','s3','Bengaluru']];
+$('#lg').innerHTML=cl.map(c=>`<li><span class="${c[1]}">${c[0]}${c[2]?`<small>${c[2]}</small>`:''}</span></li>`).join('');
+/* moments strip */
+const rmI=[['g4','Soundcheck','4/5',300],['g3','Live','3/4',380],['g6','Backstage','4/5',280],['g1','Lights','1/1',340],['g7','Encore','3/4',300],['g2','The crowd','4/5',420],['g5','Stage','3/4',280],['g8','After hours','4/5',340]];
+$('#rm').innerHTML=rmI.map((r,i)=>`<figure style="--w:${r[3]}px;--a:${r[2]}"><div class="im"><img src="img/${r[0]}.webp" alt="" loading="lazy"></div><figcaption><span>${r[1]}</span><span>${String(i+1).padStart(2,'0')}</span></figcaption></figure>`).join('');
 
 /* digital content */
 const IC={h:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',c:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M4 12l16-7-6 16-3-6z"/></svg>'};
@@ -84,7 +87,7 @@ function goMode(m,x,y){
  if(RM){applyMode(m);gate.classList.add('hide');body.classList.add('ready');return}
  wipe.style.background=m==='digital'?'#F2EFE9':'#0D0D0E';wipe.style.setProperty('--wx',x+'px');wipe.style.setProperty('--wy',y+'px');wipe.classList.remove('fade');wipe.classList.add('on');
  setTimeout(()=>{applyMode(m);gate.classList.add('hide');body.classList.remove('ready');void body.offsetWidth;wipe.classList.add('fade');setTimeout(()=>body.classList.add('ready'),150);setTimeout(()=>wipe.classList.remove('on','fade'),700)},880)}
-$$('[data-m]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const m=b.dataset.m;$('#menu').classList.remove('o');if(m===curMode()&&gate.classList.contains('hide'))return;const r=b.getBoundingClientRect();goMode(m,e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2)}));
+$$('[data-m]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const m=b.dataset.m;window.__closeNav&&window.__closeNav();if(m===curMode()&&gate.classList.contains('hide'))return;const r=b.getBoundingClientRect();goMode(m,e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2)}));
 let startMode=location.hash==='#digital'?'digital':location.hash==='#offline'?'offline':null;
 if(!startMode){try{startMode=sessionStorage.getItem('nbtmode')}catch(e){}}
 if(startMode)applyMode(startMode);else gate.classList.remove('hide');
@@ -109,9 +112,20 @@ else{
 }
 
 /* header */
-const top=$('#top');let ly=0;addEventListener('scroll',()=>{const y=scrollY,h=$('#hero').offsetHeight-80;top.classList.toggle('s',y>h);top.classList.toggle('hide',y>ly&&y>h+200);ly=y},{passive:true});
-const menu=$('#menu'),mb=$('#mb');const setM=o=>{menu.classList.toggle('o',o);mb.setAttribute('aria-expanded',o)};
-mb.onclick=()=>setM(true);$('#mx').onclick=()=>setM(false);menu.querySelectorAll('a').forEach(a=>a.onclick=()=>setM(false));
+/* floating menu pill */
+const nv=$('#nv'),pmb=$('#pmb'),nvm=$('#nvm');
+const NAVS={offline:[['Home','#hero'],['About','#about'],['Our approach','#mf'],['Selected work','#work'],['What we bring','#services'],['Moments','#room'],['Clients','#clients'],['Contact','#contact']],digital:[['Home','#dhero'],['About','#dabout'],['What we make','#formats'],['What we bring','#dserv'],['How it works','#steps'],['Clients','#clients'],['Contact','#contact']]};
+function fillNav(){const m=document.body.classList.contains('dig')?'digital':'offline';nvm.innerHTML=NAVS[m].map(n=>`<li><button data-go="${n[1]}">${n[0]}</button></li>`).join('');$$('#nvc li, #nvc .nvh').forEach((el,k)=>el.style.setProperty('--i',k));$('#pmode').textContent=m==='digital'?'Digital':'Offline'}
+const setN=o=>{nv.classList.toggle('o',o);pmb.setAttribute('aria-expanded',String(o))};
+window.__closeNav=()=>setN(false);
+fillNav();addEventListener('nbt:mode',fillNav);
+pmb.onclick=()=>setN(!nv.classList.contains('o'));
+nvm.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;setN(false);const t=$(b.dataset.go);if(!t)return;window.__lenis?window.__lenis.scrollTo(t,{duration:1.4}):t.scrollIntoView({behavior:'smooth'})});
+$('#pmode').addEventListener('click',e=>{const m=document.body.classList.contains('dig')?'offline':'digital';setN(false);goMode(m,e.clientX||innerWidth/2,e.clientY||30)});
+$$('#nvc [data-t]').forEach(b=>b.addEventListener('click',()=>setN(false)));
+addEventListener('pointerdown',e=>{if(nv.classList.contains('o')&&!nv.contains(e.target))setN(false)});
+addEventListener('wheel',()=>setN(false),{passive:true});
+$('#tt').addEventListener('click',()=>{window.__lenis?window.__lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0,behavior:'smooth'})});
 
 /* enquiry dialog */
 const dlg=$('#dlg'),fm=$('#fm');
@@ -120,7 +134,7 @@ function openF(t){const f=forms[t];$('#ft').textContent=f[0];$('#fs').textConten
 $$('button[data-t]').forEach(b=>b.onclick=()=>openF(b.dataset.t));
 $$('a[href="#contact"].btn').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openF('Brand or venue')}));
 const closeD=()=>dlg.classList.remove('o');$('#dx').onclick=closeD;dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){setM(false);closeD()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){setN(false);closeD()}});
 $('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;let ok=true;[f.n,f.c].forEach(i=>{const bad=!i.value.trim();i.style.borderColor=bad?'#A3442C':'';if(bad)ok=false});if(ok)fm.classList.add('ok')});
 
 /* reveals */

@@ -131,6 +131,26 @@ function formats(mm) {
   })
 }
 
+/* moments strip drifts sideways while the section passes; brand names rise in */
+function moments() {
+  const rm = $('#rm')
+  if (rm) {
+    gsap.fromTo(rm, { x: () => innerWidth * 0.08 }, {
+      x: () => -(rm.scrollWidth - innerWidth) - innerWidth * 0.04,
+      ease: 'none',
+      scrollTrigger: { trigger: '#room', start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
+    })
+  }
+  const logos = $$('#lg li')
+  if (logos.length) {
+    gsap.set(logos, { y: 30, opacity: 0 })
+    ScrollTrigger.batch(logos, {
+      start: 'top 92%', once: true,
+      onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.06 }),
+    })
+  }
+}
+
 /* footer wordmark slides up as the page ends */
 function footer() {
   const svg = $('.fwm svg')
@@ -186,6 +206,7 @@ export function initAnim() {
     portrait()
     work()
     formats(mm)
+    moments()
     footer()
     skew()
     pointer()
