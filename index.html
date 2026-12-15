@@ -307,13 +307,14 @@ body.ready #hero [data-h]{opacity:1;transform:none}
 #room .rmh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(36px,5vw,64px)}
 #room .rmh .tag{margin-bottom:22px}
 #room .rmh p{margin:0;max-width:28ch;color:var(--text);font-size:15px}
-.rm{display:flex;gap:clamp(14px,1.6vw,24px);width:max-content;padding-inline:var(--g);align-items:flex-end}
+.rm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);width:min(1320px,100% - var(--g) * 2);margin-inline:auto;align-items:start}
+.rm figure:nth-child(even){margin-top:clamp(40px,5vw,80px)}
 .rm figure{margin:0;flex:none}
-.rm .im{width:var(--w);aspect-ratio:var(--a);border:8px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--ink)}
+.rm .im{width:100%;aspect-ratio:var(--a);border:8px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--ink)}
 .rm img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s var(--e)}
 .rm figure:hover img{transform:scale(1)}
 .rm figcaption{display:flex;justify-content:space-between;margin-top:12px;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
-@media(max-width:860px){#room .rmh{flex-direction:column;align-items:flex-start}.rm .im{width:calc(var(--w) * .62);border-width:6px}}
+@media(max-width:860px){#room .rmh{flex-direction:column;align-items:flex-start}.rm{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rm figure:nth-child(even){margin-top:36px}.rm .im{border-width:6px;border-radius:10px}}
 </style>
 <section id="room" aria-label="Moments">
 <div class="c rmh"><div><span class="tag" data-r>In the room</span><h2 class="h2">Moments <span>we've made.</span></h2></div><p data-r>From soundcheck to encore, NBT is on the ground for every show.</p></div>

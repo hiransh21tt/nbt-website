@@ -133,12 +133,12 @@ function formats(mm) {
 
 /* moments strip drifts sideways while the section passes; brand names rise in */
 function moments() {
-  const rm = $('#rm')
-  if (rm) {
-    gsap.fromTo(rm, { x: () => innerWidth * 0.08 }, {
-      x: () => -(rm.scrollWidth - innerWidth) - innerWidth * 0.04,
-      ease: 'none',
-      scrollTrigger: { trigger: '#room', start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
+  const shots = $$('#rm figure')
+  if (shots.length) {
+    gsap.set(shots, { y: 50, opacity: 0 })
+    ScrollTrigger.batch(shots, {
+      start: 'top 92%', once: true,
+      onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.08 }),
     })
   }
   const logos = $$('#lg li')
@@ -205,7 +205,6 @@ export function initAnim() {
     manifesto(mm)
     portrait()
     work()
-    formats(mm)
     moments()
     footer()
     skew()

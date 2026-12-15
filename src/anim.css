@@ -40,10 +40,6 @@
 .mfr { display: flex; gap: 10px; flex-wrap: wrap; }
 .mfr span { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 10px 14px; border: 1px solid rgba(13, 13, 14, .35); border-radius: 999px; }
 
-/* digital formats: pinned sideways scroll on desktop */
-.fs { position: relative; }
-#formats.pinx .fs { overflow: visible; scroll-snap-type: none; }
-#formats.pinx .ar { display: none; }
 
 /* footer: outlined wordmark */
 .fwm { width: min(1320px, 100% - var(--g) * 2); margin: 0 auto; padding-top: clamp(50px, 7vw, 100px); overflow: hidden; }
@@ -89,3 +85,8 @@ h1 em, h2 em, .h2 span, #contact h2 span, #about .abh > span, #dabout h2 span, .
   .lg li { min-height: 44px !important; }
   #clients .h2 { margin-bottom: 40px !important; }
 }
+
+/* ---------- no sideways scrolling, anywhere ---------- */
+html { overflow-x: hidden; overscroll-behavior-x: none; }
+body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
+.fs, .cards, #cs { overscroll-behavior-x: contain; }
