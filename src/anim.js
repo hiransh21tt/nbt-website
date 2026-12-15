@@ -1,0 +1,203 @@
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { SplitText } from 'gsap/SplitText'
+import { jelly } from './jelly.js'
+
+gsap.registerPlugin(ScrollTrigger, SplitText)
+ScrollTrigger.config({ ignoreMobileResize: true })
+
+export { gsap, ScrollTrigger }
+
+const $ = (s, r = document) => r.querySelector(s)
+const $$ = (s, r = document) => [...r.querySelectorAll(s)]
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches
+const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches
+
+/* live clock in the header, India time */
+function clock() {
+  const el = $('#clk')
+  if (!el) return
+  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' })
+  const tick = () => { el.textContent = 'IST ' + fmt.format(new Date()) }
+  tick()
+  setInterval(tick, 15000)
+}
+
+/* headlines rise line by line through a mask */
+function lineReveals() {
+  const heads = $$('.h2, #about .abh, #dabout h2, #contact h2')
+  heads.forEach((h) => {
+    h.removeAttribute('data-r')
+    h.classList.remove('in')
+    SplitText.create(h, {
+      type: 'lines',
+      mask: 'lines',
+      linesClass: 'ln',
+      autoSplit: true,
+      onSplit: (self) => gsap.from(self.lines, {
+        yPercent: 112,
+        duration: 1.15,
+        ease: 'expo.out',
+        stagger: 0.09,
+        scrollTrigger: { trigger: h, start: 'top 88%', once: true },
+      }),
+    })
+  })
+}
+
+/* manifesto: panel rises, then pins while each word lights up */
+function manifesto(mm) {
+  const sec = $('#mf')
+  if (!sec) return
+  const panel = $('.mfp', sec)
+  const split = SplitText.create($('.mft', sec), { type: 'words', wordsClass: 'mw' })
+  gsap.from(panel, {
+    y: 120,
+    ease: 'none',
+    scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: true },
+  })
+  mm.add('(min-width: 861px)', () => {
+    gsap.timeline({
+      scrollTrigger: { trigger: sec, start: 'top top', end: '+=130%', pin: true, scrub: 0.6 },
+    })
+      .fromTo(split.words, { opacity: 0.16 }, { opacity: 1, stagger: 0.12, ease: 'none' })
+      .from($$('.mfr span', sec), { y: 20, opacity: 0, stagger: 0.1, duration: 0.6 }, '-=0.4')
+  })
+  mm.add('(max-width: 860px)', () => {
+    gsap.fromTo(split.words, { opacity: 0.16 }, {
+      opacity: 1, stagger: 0.12, ease: 'none',
+      scrollTrigger: { trigger: '.mft', start: 'top 80%', end: 'bottom 45%', scrub: 0.6 },
+    })
+  })
+}
+
+/* about portrait opens up as it scrolls in; WebGL jelly on hover */
+function portrait() {
+  const fig = $('.abp')
+  if (!fig) return
+  gsap.fromTo(fig, { clipPath: 'inset(16% 14% 16% 14% round 18px)' }, {
+    clipPath: 'inset(0% 0% 0% 0% round 18px)',
+    ease: 'none',
+    scrollTrigger: { trigger: fig, start: 'top 95%', end: 'center 55%', scrub: true },
+  })
+  gsap.fromTo($$('img, canvas', fig), { scale: 1.25 }, {
+    scale: 1,
+    ease: 'none',
+    scrollTrigger: { trigger: fig, start: 'top 95%', end: 'bottom 40%', scrub: true },
+  })
+  if (FINE) jelly(fig)
+}
+
+/* collage cards fly in from scattered positions */
+function collage(mm) {
+  mm.add('(min-width: 861px)', () => {
+    $$('.pj').forEach((card, i) => {
+      gsap.from($('.pi', card), {
+        y: gsap.utils.random(180, 380),
+        x: gsap.utils.random(-60, 60),
+        rotation: gsap.utils.random(-16, 16),
+        scale: 0.78,
+        opacity: 0,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '#clg', start: `top ${96 - i * 2}%`, end: 'top 30%', scrub: 1 },
+      })
+    })
+  })
+  mm.add('(max-width: 860px)', () => {
+    gsap.set('.pj .pi', { y: 60, opacity: 0 })
+    ScrollTrigger.batch('.pj', {
+      start: 'top 92%',
+      once: true,
+      onEnter: (els) => gsap.to(els.map((e) => $('.pi', e)), { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.08 }),
+    })
+  })
+}
+
+/* digital formats: pinned sideways scroll on desktop */
+function formats(mm) {
+  const sec = $('#formats')
+  const track = $('#fs')
+  if (!sec || !track) return
+  mm.add('(min-width: 861px)', () => {
+    sec.classList.add('pinx')
+    track.scrollLeft = 0
+    const dist = () => {
+      const last = track.lastElementChild
+      if (!last) return 0
+      const pr = parseFloat(getComputedStyle(track).paddingRight) || 0
+      return Math.max(0, last.offsetLeft + last.offsetWidth + pr - track.clientWidth)
+    }
+    gsap.to(track, {
+      x: () => -dist(),
+      ease: 'none',
+      scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true },
+    })
+    return () => sec.classList.remove('pinx')
+  })
+}
+
+/* footer wordmark slides up as the page ends */
+function footer() {
+  const svg = $('.fwm svg')
+  if (!svg) return
+  gsap.from(svg, {
+    yPercent: 65,
+    ease: 'none',
+    scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true },
+  })
+}
+
+/* client pills lean with scroll speed */
+function skew() {
+  const pills = $$('.pr span')
+  if (!pills.length || !window.__lenis) return
+  const to = gsap.quickTo(pills, 'skewX', { duration: 0.5, ease: 'power3' })
+  window.__lenis.on('scroll', ({ velocity }) => to(gsap.utils.clamp(-14, 14, -velocity * 0.5)))
+}
+
+/* mouse only: cursor label over cards, magnetic buttons */
+function pointer() {
+  if (!FINE) return
+  const cur = $('#cur')
+  const lab = $('span', cur)
+  const xTo = gsap.quickTo(cur, 'x', { duration: 0.45, ease: 'power3' })
+  const yTo = gsap.quickTo(cur, 'y', { duration: 0.45, ease: 'power3' })
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { xTo(e.clientX); yTo(e.clientY) } }, { passive: true })
+  const label = (sel, text) => $$(sel).forEach((el) => {
+    el.addEventListener('pointerenter', () => { lab.textContent = text; cur.classList.add('on') })
+    el.addEventListener('pointerleave', () => cur.classList.remove('on'))
+  })
+  label('.pj, .idx .mr', 'View')
+  label('#cs', 'Drag')
+  addEventListener('click', () => cur.classList.remove('on'))
+
+  $$('.btn').forEach((b) => {
+    b.addEventListener('pointermove', (e) => {
+      const r = b.getBoundingClientRect()
+      b.style.setProperty('--bx', ((e.clientX - r.left - r.width / 2) * 0.28).toFixed(1) + 'px')
+      b.style.setProperty('--by', ((e.clientY - r.top - r.height / 2) * 0.4).toFixed(1) + 'px')
+    })
+    b.addEventListener('pointerleave', () => { b.style.setProperty('--bx', '0px'); b.style.setProperty('--by', '0px') })
+  })
+}
+
+export function initAnim() {
+  clock()
+  if (RM) return
+  const mm = gsap.matchMedia()
+  const start = () => {
+    lineReveals()
+    manifesto(mm)
+    portrait()
+    collage(mm)
+    formats(mm)
+    footer()
+    skew()
+    pointer()
+    ScrollTrigger.refresh()
+  }
+  ;(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start)
+  /* Offline and Digital homepages swap with display:none, so measure again after a switch */
+  addEventListener('nbt:mode', () => requestAnimationFrame(() => ScrollTrigger.refresh()))
+  addEventListener('load', () => ScrollTrigger.refresh())
+}

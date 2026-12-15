@@ -1,0 +1,60 @@
+/* ---------- motion system: layout for the animated sections ---------- */
+
+/* line-mask reveals (SplitText) */
+.ln-mask { padding-bottom: .06em; margin-bottom: -.06em; }
+
+/* header clock */
+.clk { font: 500 11px var(--mono); letter-spacing: .08em; opacity: .7; font-variant-numeric: tabular-nums; }
+
+/* magnetic buttons: moved with the CSS translate property so reveal transforms keep working */
+.btn { translate: var(--bx, 0) var(--by, 0); transition: background .4s var(--e), color .4s var(--e), border-color .4s, translate .6s var(--e); }
+
+/* about: headline, then portrait row */
+#about { padding-block: var(--sec) clamp(70px, 8vw, 120px); }
+#about .abh { font-size: clamp(32px, 4.2vw, 64px); max-width: 18ch; margin: 0 auto clamp(56px, 7vw, 100px); }
+.ab { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: clamp(20px, 4vw, 60px); text-align: left; }
+.abl .tag { margin-bottom: 0 !important; }
+.abl p { margin: 16px 0 0; max-width: 30ch; color: var(--text); font-size: 15px; }
+.abp { position: relative; margin: 0; width: clamp(260px, 30vw, 440px); aspect-ratio: 4 / 5; border: 10px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--ink); }
+.abp img, .abp canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
+.abp canvas { opacity: 0; transition: opacity .6s; }
+.abp.gl canvas { opacity: 1; }
+.abp.gl img { opacity: 0; }
+.abp::after { content: ""; position: absolute; inset: 0; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(201, 171, 120, .6); pointer-events: none; }
+.abr { justify-self: end; text-align: right; display: grid; gap: 8px; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mist); }
+.abr b { font: 600 22px/1.1 var(--h); letter-spacing: -.03em; text-transform: none; color: var(--ink); }
+@media (max-width: 860px) {
+  .ab { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 28px; }
+  .abl p { margin-inline: auto; }
+  .abr { justify-self: center; text-align: center; }
+  .abp { width: min(78vw, 360px); order: -1; }
+}
+
+/* manifesto: gold panel that rises over the page, words light up while it is pinned */
+#mf { background: var(--bone); padding: 0 clamp(8px, 1vw, 14px); }
+.mfp { position: relative; min-height: 100svh; background: var(--gold); color: var(--ink); border-radius: clamp(18px, 2.4vw, 32px) clamp(18px, 2.4vw, 32px) 0 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(28px, 4vw, 48px); padding: clamp(90px, 9vw, 130px) var(--g); }
+.mfp .tag { color: rgba(13, 13, 14, .62); }
+.mfp .tag::before { background: var(--ink); }
+.mft { margin: 0; max-width: 21ch; font: 600 clamp(34px, 5.4vw, 92px)/1.02 var(--h); letter-spacing: -.045em; }
+.mft em { font-style: normal; text-decoration: underline; text-decoration-thickness: .055em; text-underline-offset: .12em; }
+.mfr { display: flex; gap: 10px; flex-wrap: wrap; }
+.mfr span { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 10px 14px; border: 1px solid rgba(13, 13, 14, .35); border-radius: 999px; }
+
+/* collage: the fly-in moves the photo, so the old clip reveal is switched off */
+.clg:not(.in) .pi { clip-path: inset(0 0 0 0 round 6px); }
+
+/* digital formats: pinned sideways scroll on desktop */
+.fs { position: relative; }
+#formats.pinx .fs { overflow: visible; scroll-snap-type: none; }
+#formats.pinx .ar { display: none; }
+
+/* footer: outlined wordmark */
+.fwm { width: min(1320px, 100% - var(--g) * 2); margin: 0 auto; padding-top: clamp(50px, 7vw, 100px); overflow: hidden; }
+.fwm svg { display: block; width: 100%; fill: none; stroke: rgba(242, 239, 233, .28); stroke-width: .8; }
+
+/* cursor label (mouse only) */
+#cur { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; width: 86px; height: 86px; margin: -43px 0 0 -43px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; scale: 0; transition: scale .5s var(--e); }
+#cur.on { scale: 1; }
+@media (hover: none), (pointer: coarse) { #cur { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { .btn { translate: none; } }

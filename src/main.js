@@ -1,12 +1,16 @@
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
+import './anim.css'
+import { gsap, ScrollTrigger, initAnim } from './anim.js'
 
-/* smooth scrolling (skipped for people who prefer reduced motion) */
+/* smooth scrolling, driven by the GSAP ticker so scroll animations stay in sync
+   (skipped for people who prefer reduced motion) */
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, anchors: true })
   window.__lenis = lenis
-  const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf) }
-  requestAnimationFrame(raf)
+  lenis.on('scroll', ScrollTrigger.update)
+  gsap.ticker.add((t) => lenis.raf(t * 1000))
+  gsap.ticker.lagSmoothing(0)
 }
 
 {
@@ -75,7 +79,7 @@ $('#stp').setAttribute('data-r','');
 
 /* two homepages: gateway, header switch and a circular wipe between them */
 const body=document.body,gate=$('#gate'),wipe=$('#wipe');
-function applyMode(m){body.classList.toggle('dig',m==='digital');$$('.sw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));try{sessionStorage.setItem('nbtmode',m)}catch(e){};try{history.replaceState(null,'','#'+m)}catch(e){};if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true,force:true});else window.scrollTo(0,0);setTimeout(()=>window.dispatchEvent(new Event('scroll')),60)}
+function applyMode(m){body.classList.toggle('dig',m==='digital');$$('.sw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));try{sessionStorage.setItem('nbtmode',m)}catch(e){};try{history.replaceState(null,'','#'+m)}catch(e){};if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true,force:true});else window.scrollTo(0,0);setTimeout(()=>window.dispatchEvent(new Event('scroll')),60);window.dispatchEvent(new Event('nbt:mode'))}
 const curMode=()=>body.classList.contains('dig')?'digital':'offline';
 function goMode(m,x,y){
  if(RM){applyMode(m);gate.classList.add('hide');body.classList.add('ready');return}
@@ -150,3 +154,5 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('[data-r]').forEach(el=>io.observe(el));
 $$('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%4)*90)+'ms';io.observe(el.parentElement)});
 }
+
+initAnim()
