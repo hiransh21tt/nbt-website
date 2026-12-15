@@ -55,3 +55,37 @@
 @media (hover: none), (pointer: coarse) { #cur { display: none; } }
 
 @media (prefers-reduced-motion: reduce) { .btn { translate: none; } }
+
+/* ---------- type system: Instrument Serif for display, Manrope for text and labels ---------- */
+h1, h2, h3, .wr .b, .mft, .cap b, .pmt h3, .sc .mt b, .fm9 .cp b, .dsv h3, .stp b, .cd h3, .abr b, .mr b, #hero .hs b, .gs h2, .gs b {
+  font-weight: 400 !important;
+  letter-spacing: -.012em !important;
+}
+h1 em, h2 em, .h2 span, #contact h2 span, #about .abh > span, #dabout h2 span, .mft em { font-style: italic; }
+.mft em { text-decoration: none; }
+.tag { font-weight: 600 !important; letter-spacing: .16em !important; font-size: 10px !important; }
+.hc span, .hbar, .fb { font-family: var(--b) !important; font-weight: 700 !important; font-size: 11px !important; letter-spacing: .12em !important; }
+.lg .s1 { font-family: var(--b) !important; font-weight: 800 !important; letter-spacing: -.03em !important; }
+.pmode, .nv .clk, .wr .a, .wr .n, .wkc, .sc .bp, .sc .ty, .sc .mt small, .dn, .cd .pt, .rm figcaption, .lg small, .hint, #cur, .mfr span, .abr span, .pm {
+  font-family: var(--b) !important; font-weight: 600 !important; letter-spacing: .12em !important;
+}
+.pm { letter-spacing: .01em !important; font-size: 13px !important; }
+.btn { font-weight: 600; letter-spacing: .01em; }
+
+/* ---------- mode switch curtain ---------- */
+#mw { position: fixed; inset: 0; z-index: 97; display: grid; place-items: center; background: var(--ink); color: var(--bone); transform: translateY(101%); pointer-events: none; will-change: transform; }
+#mw.in { transform: translateY(0); transition: transform .75s cubic-bezier(.76, 0, .24, 1); pointer-events: auto; }
+#mw.out { transform: translateY(-101%); transition: transform .8s cubic-bezier(.76, 0, .24, 1); }
+#mw span { font: italic 400 clamp(44px, 7vw, 112px)/1 var(--h); letter-spacing: -.01em; opacity: 0; transform: translateY(24px); }
+#mw.in span { opacity: 1; transform: none; transition: opacity .5s ease .3s, transform .8s var(--e) .3s; }
+#mw.out span { opacity: 0; transform: translateY(-24px); transition: opacity .3s ease, transform .5s var(--e); }
+
+/* ---------- spacing polish ---------- */
+.fb button { letter-spacing: inherit; }
+#contact { padding-bottom: clamp(70px, 8vw, 120px) !important; }
+.fwm { padding-top: 0 !important; }
+@media (max-width: 860px) {
+  .lg { row-gap: 22px !important; }
+  .lg li { min-height: 44px !important; }
+  #clients .h2 { margin-bottom: 40px !important; }
+}

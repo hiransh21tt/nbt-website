@@ -1,3 +1,9 @@
+import '@fontsource/instrument-serif/latin-400.css'
+import '@fontsource/instrument-serif/latin-400-italic.css'
+import '@fontsource-variable/manrope/wght.css'
+import '@fontsource/cormorant-garamond/latin-500.css'
+import '@fontsource/cormorant-garamond/latin-500-italic.css'
+import '@fontsource/cormorant-garamond/latin-600.css'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import './anim.css'
@@ -83,10 +89,14 @@ $('#stp').setAttribute('data-r','');
 const body=document.body,gate=$('#gate'),wipe=$('#wipe');
 function applyMode(m){body.classList.toggle('dig',m==='digital');$$('.sw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));try{sessionStorage.setItem('nbtmode',m)}catch(e){};try{history.replaceState(null,'','#'+m)}catch(e){};if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true,force:true});else window.scrollTo(0,0);setTimeout(()=>window.dispatchEvent(new Event('scroll')),60);window.dispatchEvent(new Event('nbt:mode'))}
 const curMode=()=>body.classList.contains('dig')?'digital':'offline';
-function goMode(m,x,y){
+/* one smooth curtain: cover, swap homepage underneath, uncover. The new page is already in place, so nothing animates twice */
+const mw=document.createElement('div');mw.id='mw';mw.setAttribute('aria-hidden','true');mw.innerHTML='<span></span>';document.body.appendChild(mw);let mBusy=false;
+function goMode(m){
  if(RM){applyMode(m);gate.classList.add('hide');body.classList.add('ready');return}
- wipe.style.background=m==='digital'?'#F2EFE9':'#0D0D0E';wipe.style.setProperty('--wx',x+'px');wipe.style.setProperty('--wy',y+'px');wipe.classList.remove('fade');wipe.classList.add('on');
- setTimeout(()=>{applyMode(m);gate.classList.add('hide');body.classList.remove('ready');void body.offsetWidth;wipe.classList.add('fade');setTimeout(()=>body.classList.add('ready'),150);setTimeout(()=>wipe.classList.remove('on','fade'),700)},880)}
+ if(mBusy)return;mBusy=true;mw.firstChild.textContent=m==='digital'?'Digital':'Offline';
+ mw.classList.remove('out');void mw.offsetWidth;mw.classList.add('in');
+ setTimeout(()=>{applyMode(m);gate.classList.add('hide');body.classList.add('ready');
+  setTimeout(()=>{mw.classList.add('out');setTimeout(()=>{mw.classList.remove('in','out');mBusy=false},820)},380)},780)}
 $$('[data-m]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const m=b.dataset.m;window.__closeNav&&window.__closeNav();if(m===curMode()&&gate.classList.contains('hide'))return;const r=b.getBoundingClientRect();goMode(m,e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2)}));
 let startMode=location.hash==='#digital'?'digital':location.hash==='#offline'?'offline':null;
 if(!startMode){try{startMode=sessionStorage.getItem('nbtmode')}catch(e){}}
@@ -119,12 +129,13 @@ function fillNav(){const m=document.body.classList.contains('dig')?'digital':'of
 const setN=o=>{nv.classList.toggle('o',o);pmb.setAttribute('aria-expanded',String(o))};
 window.__closeNav=()=>setN(false);
 fillNav();addEventListener('nbt:mode',fillNav);
-pmb.onclick=()=>setN(!nv.classList.contains('o'));
+const markCur=()=>{const mid=innerHeight*.45;let cur=null;$$('#nvm [data-go]').forEach(b=>{const t=$(b.dataset.go);if(!t)return;const r=t.getBoundingClientRect();if(r.height&&r.top<=mid&&r.bottom>mid)cur=b});$$('#nvm [data-go]').forEach(b=>b.classList.toggle('cur',b===cur))};
+pmb.onclick=()=>{const o=!nv.classList.contains('o');if(o)markCur();setN(o)};
 nvm.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;setN(false);const t=$(b.dataset.go);if(!t)return;window.__lenis?window.__lenis.scrollTo(t,{duration:1.4}):t.scrollIntoView({behavior:'smooth'})});
 $('#pmode').addEventListener('click',e=>{const m=document.body.classList.contains('dig')?'offline':'digital';setN(false);goMode(m,e.clientX||innerWidth/2,e.clientY||30)});
 $$('#nvc [data-t]').forEach(b=>b.addEventListener('click',()=>setN(false)));
 addEventListener('pointerdown',e=>{if(nv.classList.contains('o')&&!nv.contains(e.target))setN(false)});
-addEventListener('wheel',()=>setN(false),{passive:true});
+addEventListener('wheel',()=>setN(false),{passive:true});addEventListener('touchmove',e=>{if(!nv.contains(e.target))setN(false)},{passive:true});
 $('#tt').addEventListener('click',()=>{window.__lenis?window.__lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0,behavior:'smooth'})});
 
 /* enquiry dialog */
