@@ -12,7 +12,7 @@ import { gsap, ScrollTrigger, initAnim } from './anim.js'
 /* smooth scrolling, driven by the GSAP ticker so scroll animations stay in sync
    (skipped for people who prefer reduced motion) */
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, anchors: true, allowNestedScroll: true })
+  const lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, anchors: true, allowNestedScroll: true })
   window.__lenis = lenis
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add((t) => lenis.raf(t * 1000))

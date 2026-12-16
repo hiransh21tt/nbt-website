@@ -142,3 +142,7 @@ body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
   #room { padding-bottom: 32px !important; }
   #clients { padding-top: 72px !important; padding-bottom: 72px !important; }
 }
+
+/* approach panel sizes to its content now that it no longer pins */
+.mfp { min-height: 0 !important; padding-block: clamp(100px, 11vw, 160px) !important; }
+@media (max-width: 860px) { .mfp { padding-block: 60px 52px !important; } }

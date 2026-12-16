@@ -45,7 +45,7 @@ function lineReveals() {
   })
 }
 
-/* manifesto: panel rises, then pins while each word lights up */
+/* manifesto: panel grows into place, words light up while it scrolls past */
 function manifesto(mm) {
   const sec = $('#mf')
   if (!sec) return
@@ -58,18 +58,14 @@ function manifesto(mm) {
     ease: 'none',
     scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: true },
   })
-  mm.add('(min-width: 861px)', () => {
-    gsap.timeline({
-      scrollTrigger: { trigger: sec, start: 'top top', end: '+=130%', pin: true, scrub: 0.6 },
-    })
-      .fromTo(split.words, { opacity: 0.16 }, { opacity: 1, stagger: 0.12, ease: 'none' })
-      .from($$('.mfr span', sec), { y: 20, opacity: 0, stagger: 0.1, duration: 0.6 }, '-=0.4')
+  /* words light up as the panel passes through the screen; no pinning, the page never stops scrolling */
+  gsap.fromTo(split.words, { opacity: 0.16 }, {
+    opacity: 1, stagger: 0.12, ease: 'none',
+    scrollTrigger: { trigger: '.mft', start: 'top 82%', end: 'bottom 42%', scrub: 0.6 },
   })
-  mm.add('(max-width: 860px)', () => {
-    gsap.fromTo(split.words, { opacity: 0.16 }, {
-      opacity: 1, stagger: 0.12, ease: 'none',
-      scrollTrigger: { trigger: '.mft', start: 'top 80%', end: 'bottom 45%', scrub: 0.6 },
-    })
+  gsap.from($$('.mfr span', sec), {
+    y: 18, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.08,
+    scrollTrigger: { trigger: '.mfr', start: 'top 92%', once: true },
   })
 }
 
@@ -107,29 +103,6 @@ function work() {
   gsap.fromTo('#wkf', { clipPath: 'inset(10% 8% 10% 8% round 14px)' }, {
     clipPath: 'inset(0% 0% 0% 0% round 14px)', ease: 'none',
     scrollTrigger: { trigger: '.wk', start: 'top 90%', end: 'top 35%', scrub: true },
-  })
-}
-
-/* digital formats: pinned sideways scroll on desktop */
-function formats(mm) {
-  const sec = $('#formats')
-  const track = $('#fs')
-  if (!sec || !track) return
-  mm.add('(min-width: 861px)', () => {
-    sec.classList.add('pinx')
-    track.scrollLeft = 0
-    const dist = () => {
-      const last = track.lastElementChild
-      if (!last) return 0
-      const pr = parseFloat(getComputedStyle(track).paddingRight) || 0
-      return Math.max(0, last.offsetLeft + last.offsetWidth + pr - track.clientWidth)
-    }
-    gsap.to(track, {
-      x: () => -dist(),
-      ease: 'none',
-      scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true },
-    })
-    return () => sec.classList.remove('pinx')
   })
 }
 
