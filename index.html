@@ -272,12 +272,20 @@ body.ready #hero [data-h]{opacity:1;transform:none}
 @media(max-width:860px){.pmw{grid-template-columns:minmax(0,1fr);gap:18px}.pmi{aspect-ratio:1;max-height:46svh;border-width:7px}.pmt h3{font-size:36px;margin-top:12px}.pmt p{margin:14px 0 20px;font-size:14px}}
 </style>
 <section id="work" aria-label="Selected work">
-<div class="c whd"><div><span class="tag" data-r>Selected work</span><h2 class="h2">Artist × Brand</h2></div><p data-r>Brands we have paired with the right artist. Hover or scroll through them, and open any one for the full story.</p></div>
+<div class="arc" id="arc">
+<div class="arch c"><div><span class="tag">Selected work</span><h2 class="h2">Artist × Brand <span>archive.</span></h2></div>
+<div class="arcn"><p><span class="fine">Drag to browse. Click a panel for the story.</span><span class="coarse">Swipe to browse. Tap a panel for the story.</span></p><div class="arcb"><button class="db" id="arcP" aria-label="Previous collaboration">←</button><button class="db" id="arcN" aria-label="Next collaboration">→</button></div></div></div>
+<canvas aria-hidden="true"></canvas>
+<div data-cursor aria-hidden="true" class="arcc">View</div>
+<ul class="sr" id="arcl"></ul>
+<p class="arcs">Sample photos shown for layout.</p>
+</div>
+<div class="wkfb" hidden>
 <div class="c wk">
 <div class="wkm"><div class="wkf" id="wkf"></div><div class="wkc"><b id="wkn">01 / 09</b><span id="wkt"></span></div></div>
 <ol class="wkl" id="wkl"></ol>
 </div>
-<p class="nt">Sample photos shown for layout.</p>
+</div>
 </section>
 
 <style>

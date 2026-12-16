@@ -146,3 +146,34 @@ body { overflow-x: clip; overscroll-behavior-x: none; max-width: 100%; }
 /* approach panel sizes to its content now that it no longer pins */
 .mfp { min-height: 0 !important; padding-block: clamp(100px, 11vw, 160px) !important; }
 @media (max-width: 860px) { .mfp { padding-block: 60px 52px !important; } }
+
+/* ---------- selected work: arc gallery ---------- */
+#work { padding: 0 !important; }
+.arc { position: relative; height: 100svh; min-height: 640px; max-height: 980px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; background: var(--ink); }
+.arc canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.arch { position: absolute; z-index: 2; left: 0; right: 0; top: clamp(70px, 9svh, 110px); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; pointer-events: none; }
+.arch .tag { margin-bottom: 18px; }
+.arch .h2 { font-size: clamp(36px, 4.4vw, 64px) !important; margin: 0; }
+.arch .h2 span { color: #6F6B64; }
+.arcn { display: grid; justify-items: end; gap: 14px; pointer-events: auto; }
+.arcn p { margin: 0; font-size: 13px; color: #8E897F; text-align: right; }
+.arcn .coarse { display: none; }
+@media (hover: none), (pointer: coarse) { .arcn .fine { display: none; } .arcn .coarse { display: inline; } }
+.arcb { display: flex; gap: 10px; }
+.arcb .db { width: 46px; height: 46px; border-radius: 50%; background: none; color: var(--bone); border: 1px solid var(--dl); cursor: pointer; font-size: 16px; transition: background .4s, color .4s; }
+.arcb .db:hover { background: var(--bone); color: var(--ink); }
+.arcc { position: absolute; z-index: 3; top: 0; left: 0; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--ink); font: 600 11px var(--b); letter-spacing: .12em; text-transform: uppercase; pointer-events: none; transform: scale(0); will-change: transform; box-shadow: 0 16px 36px -12px rgba(0,0,0,.7); }
+.arcs { position: absolute; z-index: 2; left: 0; right: 0; bottom: 22px; margin: 0; text-align: center; font-size: 12px; color: #6F6B64; pointer-events: none; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wkfb { padding-block: var(--sec); }
+@media (max-width: 860px) {
+  .arc { height: 92svh; min-height: 600px; }
+  .arch { top: 84px; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .arcn { justify-items: start; }
+  .arcn p { text-align: left; }
+  .arcb { display: none; }
+}
+
+/* the closed menu card must not block clicks on the page underneath */
+.nv { pointer-events: none; }
+.nv .pill, .nv.o .nvc { pointer-events: auto; }

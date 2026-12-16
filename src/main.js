@@ -8,6 +8,7 @@ import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import './anim.css'
 import { gsap, ScrollTrigger, initAnim } from './anim.js'
+import { arcGallery } from './arc-gallery.js'
 
 /* smooth scrolling, driven by the GSAP ticker so scroll animations stay in sync
    (skipped for people who prefer reduced motion) */
@@ -41,6 +42,13 @@ function showP(i){pmI=(i+W9.length)%W9.length;const w=W9[pmI];$('#pmImg').src=`i
 function openP(i){pmFrom=document.activeElement;showP(i);pm.classList.add('o');window.__lenis&&window.__lenis.stop();setTimeout(()=>$('#pmX').focus(),250)}
 function closeP(){pm.classList.remove('o');window.__lenis&&window.__lenis.start();pmFrom&&pmFrom.focus&&pmFrom.focus({preventScroll:true})}
 wrows.forEach(b=>b.addEventListener('click',()=>openP(+b.dataset.i)));
+/* selected work: the arc gallery; falls back to the brand list if WebGL2 is not available */
+{const pane=$('#arc');
+ $('#arcl').innerHTML=W9.map((w,i)=>`<li><button data-i="${i}">${w[1]} for ${w[0]}${w[3]?', '+w[3]:''}. Open the story.</button></li>`).join('');
+ $$('#arcl button').forEach(b=>b.addEventListener('click',()=>openP(+b.dataset.i)));
+ const ag=arcGallery(pane,{items:W9.map(w=>({image:`img/${w[2]}.webp`,title:w[0],tag:w[3]||'',caption:`${w[1]} · Artist curation and show management`})),onSelect:i=>openP(i)});
+ if(ag){$('#arcP').onclick=()=>ag.nudge(-1);$('#arcN').onclick=()=>ag.nudge(1)}
+ else{pane.hidden=true;$('.wkfb').hidden=false}}
 $('#pmP').onclick=()=>showP(pmI-1);$('#pmNx').onclick=()=>showP(pmI+1);$('#pmX').onclick=closeP;
 pm.addEventListener('click',e=>{if(e.target===pm)closeP()});
 addEventListener('keydown',e=>{if(!pm.classList.contains('o'))return;if(e.key==='Escape')closeP();if(e.key==='ArrowRight')showP(pmI+1);if(e.key==='ArrowLeft')showP(pmI-1)});
