@@ -126,6 +126,28 @@ function moments() {
   }
 }
 
+/* process timeline: the gold line draws with scroll and each step lights up as it is reached */
+function steps() {
+  const sp = $('#sp')
+  if (!sp) return
+  const lis = $$('li', sp)
+  ScrollTrigger.create({
+    trigger: sp, start: 'top 78%', end: 'bottom 55%', scrub: 0.4,
+    onUpdate: (self) => {
+      const p = self.progress
+      sp.style.setProperty('--p', p.toFixed(3))
+      const vertical = innerWidth <= 860
+      lis.forEach((li) => {
+        const at = vertical ? li.offsetTop / sp.offsetHeight : li.offsetLeft / sp.offsetWidth
+        li.classList.toggle('on', p >= at - 0.001)
+      })
+    },
+  })
+  gsap.from(lis, { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: sp, start: 'top 88%', once: true } })
+  const dx = $$('.dxp')
+  if (dx.length) gsap.from(dx, { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, scrollTrigger: { trigger: '#dx', start: 'top 88%', once: true } })
+}
+
 /* footer wordmark slides up as the page ends */
 function footer() {
   const svg = $('.fwm svg')
@@ -181,6 +203,7 @@ export function initAnim() {
     portrait()
     work()
     moments()
+    steps()
     footer()
     skew()
     pointer()

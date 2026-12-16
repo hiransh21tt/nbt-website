@@ -94,9 +94,13 @@ $('#fs').innerHTML=fmts.map(f=>`<article class="fm9"><img src="img/${f[2]}.webp"
 const fsEl=$('#fs'),fstep=d=>fsEl.scrollBy({left:d*(fsEl.querySelector('.fm9').offsetWidth+20),behavior:RM?'auto':'smooth'});
 $('#fp').onclick=()=>fstep(-1);$('#fn').onclick=()=>fstep(1);
 fsEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();fstep(1)}if(e.key==='ArrowLeft'){e.preventDefault();fstep(-1)}});
-$('#dsv').innerHTML=[['Artist-led campaigns','Artists at the centre of a brand campaign.'],['Creator collaborations','Artists and creators matched to brands.'],['Content production','Reels, films and sessions, start to finish.'],['Launch amplification','Artist moments that carry a launch online.']].map((d,i)=>`<article data-r><span class="n">0${i+1}</span><div><h3>${d[0]}</h3><p>${d[1]}</p></div></article>`).join('');
-$('#stp').innerHTML=[['Brief','What the brand needs to say'],['Match','The right artist for it'],['Create','Content made with the artist'],['Launch','Live on every feed']].map(t=>`<div><i></i><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
-$('#stp').setAttribute('data-r','');
+/* digital services: photo panels, the active one widens on desktop */
+const DX=[['Artist-led campaigns','An artist at the centre of the campaign, from idea to final cut.','g7'],['Creator collaborations','Artists and creators matched to the brand, with a clear reason for each pick.','g3'],['Content production','Reels, films and live sessions, shot and delivered end to end.','g8'],['Launch amplification','Artist moments that carry a launch across feeds on day one.','g2']];
+$('#dx').innerHTML=DX.map((d,k)=>`<article class="dxp${k?'':' on'}" tabindex="0"><img src="img/${d[2]}.webp" alt="" loading="lazy"><div class="dxo"><span class="n">0${k+1}</span><h3>${d[0]}</h3><p>${d[1]}</p></div></article>`).join('');
+{const ps=$$('.dxp'),on=el=>ps.forEach(p=>p.classList.toggle('on',p===el));ps.forEach(p=>{p.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')on(p)});p.addEventListener('focus',()=>on(p))})}
+/* process timeline */
+$('#sp').innerHTML=[['Brief','You tell us the launch, the audience and the feeling you want.'],['Match','We shortlist artists who genuinely fit the brand, with reasons for each.'],['Create','Content is made with the artist and managed end to end by NBT.'],['Launch','It goes live on the artist\'s and the brand\'s channels, on schedule.']].map((t,k)=>`<li><span class="sd"></span><span class="sn">0${k+1}</span><b>${t[0]}</b><p>${t[1]}</p></li>`).join('');
+if(RM){$('#sp').style.setProperty('--p',1);$$('#sp li').forEach(l=>l.classList.add('on'))}
 
 /* two homepages: gateway, header switch and a circular wipe between them */
 const body=document.body,gate=$('#gate'),wipe=$('#wipe');
